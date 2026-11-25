@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import logoMark from '@/assets/logo-mark.svg'
 import { useGlobalStore } from './store/modules/global'
 
 interface StoredError {
@@ -71,11 +72,7 @@ async function openLast() {
 <template>
   <div class="w-80 bg-white text-neutral-900">
     <div class="flex items-center gap-3 px-4 pt-4">
-      <div
-        class="flex h-9 w-9 items-center justify-center rounded-xl bg-neutral-900 text-xs font-bold tracking-wide text-white shadow-sm"
-      >
-        FS
-      </div>
+      <img :src="logoMark" alt="FullShot" class="h-9 w-9 shrink-0" />
       <div>
         <h1 class="text-sm font-semibold leading-tight">FullShot</h1>
         <p class="text-[11px] text-neutral-400">

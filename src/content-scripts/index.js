@@ -18,7 +18,9 @@ const TILE_OVERLAP = 2
 
 if (globalThis.__fullshotMessageListener) {
   try {
-    chrome.runtime.onMessage.removeListener(globalThis.__fullshotMessageListener)
+    chrome.runtime.onMessage.removeListener(
+      globalThis.__fullshotMessageListener,
+    )
   } catch {
     // 旧监听器已失效
   }
@@ -200,7 +202,10 @@ function collectFixedElements() {
 
   for (const el of nodes) {
     if (!(el instanceof HTMLElement)) continue
-    if (el.closest('[data-fullshot-ui]') || el.hasAttribute('data-fullshot-keep')) {
+    if (
+      el.closest('[data-fullshot-ui]') ||
+      el.hasAttribute('data-fullshot-keep')
+    ) {
       continue
     }
     const style = getComputedStyle(el)
@@ -371,7 +376,11 @@ async function runCapture() {
       window.removeEventListener('keydown', onKeyDown, true)
       if (fixedHidden) restoreFixedElements(fixedElements)
       if (savedScrollBehavior) {
-        htmlStyle.setProperty('scroll-behavior', savedScrollBehavior, savedScrollPriority)
+        htmlStyle.setProperty(
+          'scroll-behavior',
+          savedScrollBehavior,
+          savedScrollPriority,
+        )
       } else {
         htmlStyle.removeProperty('scroll-behavior')
       }
@@ -446,8 +455,12 @@ async function runCapture() {
 
       lastActualY = actualY
 
-      const effectiveMax = Math.max(1, Math.min(maxScroll, docHeight - viewportH))
-      const percent = 30 + Math.round((Math.min(actualY, effectiveMax) / effectiveMax) * 55)
+      const effectiveMax = Math.max(
+        1,
+        Math.min(maxScroll, docHeight - viewportH),
+      )
+      const percent =
+        30 + Math.round((Math.min(actualY, effectiveMax) / effectiveMax) * 55)
       overlay.setProgress(
         percent,
         `已截取 ${tiles.length} 屏 · 共 ${Math.max(1, Math.ceil(docHeight / viewportH))} 屏`,

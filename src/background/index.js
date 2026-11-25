@@ -76,7 +76,9 @@ async function startCapture(tab) {
         .catch(() => undefined)
     }
     await ensureContentScript(tab.id)
-    const res = await chrome.tabs.sendMessage(tab.id, { type: 'fullshot:start' })
+    const res = await chrome.tabs.sendMessage(tab.id, {
+      type: 'fullshot:start',
+    })
     if (res?.ok === false) throw new Error(res.error || '启动截图失败')
   } catch (err) {
     await fail(err?.message || String(err))
@@ -176,7 +178,9 @@ async function handleMessage(message, sender) {
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   handleMessage(message, sender)
     .then(sendResponse)
-    .catch((err) => sendResponse({ ok: false, error: err?.message || String(err) }))
+    .catch((err) =>
+      sendResponse({ ok: false, error: err?.message || String(err) }),
+    )
   return true
 })
 

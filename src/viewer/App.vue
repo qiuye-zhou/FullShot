@@ -24,6 +24,7 @@ import {
   type CaptureTile,
 } from '@/utils/capture'
 import { buildPdf, type PdfImagePage } from '@/utils/pdf'
+import logoMark from '@/assets/logo-mark.svg'
 
 interface LoadedTile {
   bitmap: ImageBitmap
@@ -121,7 +122,9 @@ async function load() {
     docWidthCss.value = Math.max(
       1,
       Math.min(
-        ...captured.tiles.map((tile) => tile.cssWidth || captured.viewportCssWidth),
+        ...captured.tiles.map(
+          (tile) => tile.cssWidth || captured.viewportCssWidth,
+        ),
       ),
     )
     docHeightCss.value = Math.max(
@@ -239,10 +242,7 @@ function rebuildPages() {
   const { sliceCss } = getMetrics(settings.dpi)
   const total = Math.max(
     1,
-    Math.min(
-      300,
-      Math.ceil(docHeightCss.value / Math.max(1, sliceCss) - 1e-6),
-    ),
+    Math.min(300, Math.ceil(docHeightCss.value / Math.max(1, sliceCss) - 1e-6)),
   )
 
   pages.value = Array.from({ length: total }, (_, index): PageItem => {
@@ -276,7 +276,13 @@ async function buildPreviews() {
     for (let index = 0; index < list.length; index++) {
       if (token !== buildToken) return
       const page = list[index]
-      const canvas = renderPage(page, previewDpi, PREVIEW_WIDTH, index + 1, list.length)
+      const canvas = renderPage(
+        page,
+        previewDpi,
+        PREVIEW_WIDTH,
+        index + 1,
+        list.length,
+      )
       next[page.id] = canvas.toDataURL('image/jpeg', 0.82)
       await yieldToUi()
     }
@@ -392,7 +398,11 @@ function drawHeaderFooter(
   if (settings.header) {
     const y = (metrics.margin + metrics.headerPx / 2) * k
     ctx.textAlign = 'left'
-    ctx.fillText(truncateText(ctx, title, innerWidth * 0.72), metrics.margin * k, y)
+    ctx.fillText(
+      truncateText(ctx, title, innerWidth * 0.72),
+      metrics.margin * k,
+      y,
+    )
     ctx.textAlign = 'right'
     ctx.fillText(
       formatDateTime(job.value?.createdAt || Date.now()),
@@ -414,7 +424,10 @@ function drawHeaderFooter(
   }
 }
 
-function rotateCanvas(base: HTMLCanvasElement, degrees: number): HTMLCanvasElement {
+function rotateCanvas(
+  base: HTMLCanvasElement,
+  degrees: number,
+): HTMLCanvasElement {
   const output = document.createElement('canvas')
   const swap = degrees % 180 !== 0
   output.width = swap ? base.height : base.width
@@ -503,7 +516,9 @@ async function exportPdf() {
       exportText.value = `正在生成第 ${index + 1} / ${list.length} 页`
       await yieldToUi()
       const canvas = renderPage(list[index], dpi, pageW, index + 1, list.length)
-      const jpeg = dataUrlToBytes(canvas.toDataURL('image/jpeg', settings.quality))
+      const jpeg = dataUrlToBytes(
+        canvas.toDataURL('image/jpeg', settings.quality),
+      )
       pdfPages.push({
         jpeg,
         widthPt: (canvas.width / dpi) * 72,
@@ -562,7 +577,9 @@ async function exportPng() {
     const blob = await canvasToBlob(canvas)
     downloadBlob(blob, buildFilename('png'))
     showToast(
-      scale < 0.999 ? '整页截图已生成（超长页面已按比例缩小）' : '整页截图已生成',
+      scale < 0.999
+        ? '整页截图已生成（超长页面已按比例缩小）'
+        : '整页截图已生成',
     )
   } catch (err) {
     console.error(err)
@@ -627,11 +644,7 @@ function reload() {
     <header
       class="flex h-14 shrink-0 items-center gap-3 border-b border-neutral-200 bg-white px-4"
     >
-      <div
-        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-neutral-900 text-[11px] font-bold tracking-wide text-white"
-      >
-        FS
-      </div>
+      <img :src="logoMark" alt="FullShot" class="h-8 w-8 shrink-0" />
       <div class="min-w-0">
         <h1 class="truncate text-sm font-semibold">整页截图 · PDF 预览</h1>
         <p class="truncate text-[11px] text-neutral-400">
@@ -716,7 +729,9 @@ function reload() {
 
       <main class="min-w-0 flex-1 overflow-y-auto">
         <div class="mx-auto w-full max-w-6xl px-6 py-6">
-          <div class="mb-4 flex items-center gap-2 text-[11px] text-neutral-500">
+          <div
+            class="mb-4 flex items-center gap-2 text-[11px] text-neutral-500"
+          >
             <span class="h-1.5 w-1.5 rounded-full bg-neutral-900" />
             已按 {{ settings.size.toUpperCase() }} 分页，超长内容会进入下一页
             <span

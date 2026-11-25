@@ -13,14 +13,18 @@ export async function getManifest() {
     version: pkg.version,
     description: pkg.description,
     action: {
-      default_icon: './assets/logo.png',
+      default_icon: {
+        16: './assets/logo-16.png',
+        48: './assets/logo-48.png',
+        128: './assets/logo-128.png',
+      },
       default_popup: './dist/popup/index.html',
       default_title: 'FullShot · 整页截图转 PDF',
     },
     icons: {
-      16: './assets/logo.png',
-      48: './assets/logo.png',
-      128: './assets/logo.png',
+      16: './assets/logo-16.png',
+      48: './assets/logo-48.png',
+      128: './assets/logo-128.png',
     },
     // 按需声明权限。常用权限说明：
     // - storage: 扩展本地/同步存储

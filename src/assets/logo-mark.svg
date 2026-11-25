@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="FullShot">
+  <rect width="64" height="64" rx="15" fill="#171717" />
+  <g
+    fill="none"
+    stroke="#fafafa"
+    stroke-width="6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16.5 21v23" />
+    <path d="M16.5 21h10" />
+    <path d="M16.5 32.5h8" />
+    <path d="M46.5 21H40a4.5 4.5 0 0 0-4.5 4.5v2a4.5 4.5 0 0 0 4.5 4.5h3a4.5 4.5 0 0 1 4.5 4.5v3a4.5 4.5 0 0 1-4.5 4.5h-8" />
+  </g>
+</svg>

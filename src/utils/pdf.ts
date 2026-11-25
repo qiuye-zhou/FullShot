@@ -57,9 +57,7 @@ export function buildPdf(pages: PdfImagePage[]): Uint8Array {
 
   startObject(2)
   const kids = pages.map((_, index) => `${pageIdOf(index)} 0 R`).join(' ')
-  push(
-    `<< /Type /Pages /Count ${pages.length} /Kids [${kids}] >>\nendobj\n`,
-  )
+  push(`<< /Type /Pages /Count ${pages.length} /Kids [${kids}] >>\nendobj\n`)
 
   pages.forEach((page, index) => {
     const pageId = pageIdOf(index)

@@ -74,7 +74,9 @@ const isEdited = computed(() => props.removedCount > 0)
         <div>
           <div class="mb-1.5 flex items-center justify-between text-xs">
             <span class="text-neutral-500">页边距</span>
-            <span class="font-medium text-neutral-700">{{ settings.margin }} mm</span>
+            <span class="font-medium text-neutral-700"
+              >{{ settings.margin }} mm</span
+            >
           </div>
           <input
             v-model.number="settings.margin"
