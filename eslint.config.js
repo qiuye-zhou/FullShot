@@ -24,7 +24,8 @@ export default [
   {
     files: ['src/**/*.{js,mjs,cjs,ts,mts,cts,vue}'],
     languageOptions: {
-      globals: { ...globals.browser },
+      // browser 由 unplugin-auto-import 注入，ESLint 需显式声明
+      globals: { ...globals.browser, browser: 'readonly' },
     },
   },
   // 全局变量设置 - 构建脚本使用 Node 全局变量
