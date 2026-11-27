@@ -11,6 +11,9 @@
 
 const JOB_PREFIX = 'fullshot:job:'
 const LAST_JOB_KEY = 'fullshot:last-job'
+const HISTORY_KEY = 'fullshot:history'
+const HISTORY_LIMIT_KEY = 'fullshot:history-limit'
+const DEFAULT_HISTORY_LIMIT = 5
 const MAX_CAPTURE_CSS_HEIGHT = 24000
 const MAX_TILES = 80
 const CAPTURE_INTERVAL = 520
@@ -328,19 +331,59 @@ async function captureVisibleWithRetry(lastCaptureAt) {
 }
 
 async function saveJob(job) {
-  const store = await chrome.storage.local.get(LAST_JOB_KEY)
-  const last = store[LAST_JOB_KEY]
-  if (last?.id) {
-    await chrome.storage.local.remove(JOB_PREFIX + last.id)
+  const stored = await chrome.storage.local.get([
+    LAST_JOB_KEY,
+    HISTORY_KEY,
+    HISTORY_LIMIT_KEY,
+  ])
+  const rawLimit = Number(stored[HISTORY_LIMIT_KEY])
+  const limit =
+    Number.isFinite(rawLimit) && rawLimit >= 1
+      ? Math.min(50, Math.floor(rawLimit))
+      : DEFAULT_HISTORY_LIMIT
+
+  const previous = Array.isArray(stored[HISTORY_KEY]) ? stored[HISTORY_KEY] : []
+  const entry = {
+    id: job.id,
+    title: job.title,
+    url: job.url,
+    createdAt: job.createdAt,
   }
+
+  // 新记录排在最前，按 id 去重
+  const seen = new Set()
+  const sorted = []
+  for (const item of [entry, ...previous]) {
+    if (!item?.id || seen.has(item.id)) continue
+    seen.add(item.id)
+    sorted.push(item)
+  }
+
+  // 从旧版本升级时，把仅保留的“上一条”并入历史
+  const last = stored[LAST_JOB_KEY]
+  if (!previous.length && last?.id && !seen.has(last.id)) {
+    sorted.push(last)
+  }
+
+  const history = sorted.slice(0, limit)
+  const removed = sorted.slice(limit)
+
   await chrome.storage.local.set({
     [JOB_PREFIX + job.id]: job,
+    [HISTORY_KEY]: history,
     [LAST_JOB_KEY]: {
       id: job.id,
       title: job.title,
       createdAt: job.createdAt,
     },
   })
+
+  // 只保留最近 limit 条，超出部分连同截图数据一起清理
+  if (removed.length) {
+    await chrome.storage.local.remove(
+      removed.map((item) => JOB_PREFIX + item.id),
+    )
+  }
 }
 
 async function runCapture() {

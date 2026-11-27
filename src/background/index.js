@@ -11,6 +11,7 @@
 const MENU_ID = 'fullshot-page-pdf'
 const ERROR_KEY = 'fullshot:error'
 const LAST_JOB_KEY = 'fullshot:last-job'
+const JOB_PREFIX = 'fullshot:job:'
 
 const DEFAULT_TITLE = 'FullShot · 整页截图转 PDF'
 
@@ -167,6 +168,19 @@ async function handleMessage(message, sender) {
       const last = store[LAST_JOB_KEY]
       if (!last?.id) return { ok: false, error: '暂无截图记录' }
       await openViewer(last.id)
+      return { ok: true }
+    }
+
+    case 'fullshot:open-job': {
+      const jobId = typeof message.jobId === 'string' ? message.jobId : ''
+      if (!jobId) return { ok: false, error: '无效的截图记录' }
+
+      const key = JOB_PREFIX + jobId
+      const store = await chrome.storage.local.get(key)
+      if (!store[key]) {
+        return { ok: false, error: '该截图数据已被清理，请重新截图' }
+      }
+      await openViewer(jobId)
       return { ok: true }
     }
 
