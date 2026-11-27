@@ -15,6 +15,12 @@ interface HistoryEntry {
   createdAt: number
 }
 
+interface LastJob {
+  id?: string
+  title?: string
+  createdAt?: number
+}
+
 const HISTORY_KEY = 'fullshot:history'
 const HISTORY_LIMIT_KEY = 'fullshot:history-limit'
 const DEFAULT_HISTORY_LIMIT = 5
@@ -41,9 +47,7 @@ onMounted(async () => {
     const error = all['fullshot:error'] as StoredError | undefined
     if (error?.message) errorMessage.value = error.message
 
-    const last = all['fullshot:last-job'] as
-      | { id?: string; title?: string; createdAt?: number }
-      | undefined
+    const last = all['fullshot:last-job'] as LastJob | undefined
     if (last?.id) jobTitle.value = last.title || '未命名页面'
 
     const storedHistory = all[HISTORY_KEY]
