@@ -5,6 +5,41 @@
   "version": "0.1.0",
   "description": "整页截图、预览编辑并导出 PDF 的浏览器扩展（右键即可开始）",
   "type": "module",
+  "keywords": [
+    "chrome-extension",
+    "edge-extension",
+    "webextension",
+    "manifest-v3",
+    "fullpage-screenshot",
+    "full-page-capture",
+    "long-screenshot",
+    "screenshot-to-pdf",
+    "export-pdf",
+    "print-to-pdf",
+    "pdf-generator",
+    "网页截图",
+    "整页截图",
+    "长截图",
+    "截图转PDF",
+    "导出PDF",
+    "浏览器扩展",
+    "chrome扩展",
+    "edge扩展",
+    "vue"
+  ],
+  "author": "qiuye-zhou",
+  "license": "GPL-3.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qiuye-zhou/FullShot.git"
+  },
+  "homepage": "https://github.com/qiuye-zhou/FullShot#readme",
+  "bugs": {
+    "url": "https://github.com/qiuye-zhou/FullShot/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "cross-env NODE_ENV=production run-s clear build:web build:prepare",
     "build:prepare": "esno scripts/prepare.ts",
