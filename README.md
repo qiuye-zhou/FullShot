@@ -1,5 +1,10 @@
 # FullShot · 整页截图转 PDF
 
+> [!IMPORTANT]
+> **本项目已迁移至 [Extory](https://github.com/qiuye-zhou/Extory)**，新仓库路径为 `extensions/fullshot`。
+> Extory 是一套浏览器扩展 monorepo，FullShot 在其中作为功能包维护，同时提供独立扩展与聚合工具箱（combined）两种构建形态。
+> 本仓库已停止维护，后续更新（issue / PR / release）请前往 Extory 仓库。
+
 <p align="center">
   <img src="public/logo-128.png" alt="FullShot" width="96" height="96" />
 </p>
